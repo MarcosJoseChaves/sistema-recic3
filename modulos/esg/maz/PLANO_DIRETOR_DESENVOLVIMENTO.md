@@ -1,6 +1,6 @@
 # Plano Diretor de Desenvolvimento ESG-MAZ
 
-Baseline aprovada: 27/11/2026. Progresso ponderado aprovado: **39%**. RF-1A permanece **NO-GO OPERACIONAL**.
+Baseline de pesos: 27/11/2026. Progresso ponderado formal aprovado: **46%**, conforme aceite de 10.1/10.1B e homologação humana informados pelo supervisor em 30/11/2026. RF-1A permanece **NO-GO OPERACIONAL exclusivamente para funcionalidades ainda não homologadas**. A homologação 10.1C não acrescenta peso nem autoriza implantação automática.
 
 
 O RECIC3 é um sistema consolidado, atualmente em funcionamento, utilizando GitHub, Neon com plano pago, Cloudinary e infraestrutura operacional estabelecida.
@@ -51,7 +51,7 @@ Avaliar futuramente o database branching do Neon, mediante autorização especí
 
 Regras de acompanhamento:
 
-- 39% aprovados.
+- 46% formalmente aprovados após aceite de 10.1/10.1B, sem alteração dos pesos.
 - Pesos estimativos de esforço, não prontidão operacional.
 - Crédito somente após aceite.
 - Subdivisões sem dupla contagem.
@@ -92,3 +92,21 @@ Histórico: 08B.2a foi a unidade candidata após o checkpoint 08B.1; 08B.2a/b/c 
 Evidências separadas: 21 testes isolados e 13 verificações HTTP automatizados registrados; homologação humana de menu, catálogo, pesquisa, filtros e materialidade confirmada pelo usuário. Nenhuma observação visual humana direta pelo Codex é alegada. A revisão independente dos hashes e sintaxe foi informada pelo usuário.
 
 Limitações preservadas: aparência/JavaScript integral do menu herdado limitada por CDN; startup integral do RECIC3 ainda não homologado; implantação operacional não realizada; publicação da branch pendente de comprovação dos gatilhos do provedor. Nenhuma dessas aprovações libera produção ou piloto automaticamente. RF-1A permanece NO-GO OPERACIONAL. Oito testes POSIX e trilha complementar do notebook continuam pendentes.
+
+## Aceite de 09.1c/d e candidata 10.1 — 30/11/2026
+
+O supervisor aprovou ESG-MAZ-09.1c/d com ressalvas, fixando o progresso formal em **43%**. Pacote aprovado: ESG-MAZ-09.1CD_20261127.zip, SHA-256 `0c84a55d491e6c79bba901fa9a0d16ffdb1b70ecd3b11bf39b14153d0b1eea35`. A decisão é integração seletiva em `public`, reutilizando mestres institucionais e reservando `public.esg_*` ao MAZ, sem instalar ESG V1. O aceite abrange arquitetura e análise estrutural; não autoriza migrations, publicação ou deploy.
+
+A unidade 10.1 entrega projeto de identidade, matriz de permissões/escopos, contrato da ponte e candidata consultiva isolada, derivada exclusivamente de `da8c054550b7603b8701fe1e5ae7a6c02657edab`, na worktree `C:\Users\USUARIO\recic3_integracao_maz`, branch `feat/recic3-integracao-maz-consultiva`. Catálogo e dupla materialidade são antecipação de entrega utilizável, sem peso adicional. **46% permanece candidato até revisão e aceite**, creditando somente os 3 pontos previstos para 10.1; a autorização efetiva das funcionalidades persistentes continua reservada a 10.2.
+
+A candidata mantém `ESG_MAZ_NATIVE_ENABLED` desabilitada por padrão, consulta restrita ao administrador ativo da sessão institucional, sem login/cadastro paralelo, escritas ou persistência MAZ. Homologação automatizada representativa usa autenticação sintética e trechos selecionados por AST, sem importar/iniciar `app.py`. A execução SQL real e o startup integral não foram homologados. O checklist humano da nova integração permanece pendente; não há alegação de inspeção visual humana pelo Codex.
+
+Permanecem as ressalvas de rollback/RLS documentais, CHECK/defaults/privilégios e equivalência do core/ledger de migrations não comprovados, oito testes POSIX e homologação complementar no notebook. M0017–M0019 continuam fora do manifesto efetivo. RF-1A é NO-GO OPERACIONAL exclusivamente para funcionalidades ainda não homologadas. Pesos e homologações anteriores preservados; nenhum percentual autoriza ativação automática.
+
+## Aceite de 10.1/10.1B e ensaio 10.1C — 30/11/2026
+
+O supervisor informou aprovação de 10.1/10.1B e homologação humana concluída com evidências visuais e aceite explícito do usuário em 30/11/2026. Progresso formal passa a **46%**, creditando os 3 pontos previstos de 10.1. O registro anterior de 46% candidato permanece como histórico, superado por este aceite. Nenhum peso alterado.
+
+10.1C ensaia importação integral WSGI da baseline e da candidata em PostgreSQL 17 descartável, com credenciais sintéticas, bloqueio de serviços externos e de .env, flags off/on/off e login nativo sintético. O startup em banco vazio apresenta erro legado de ordem da migração de produtos, também reproduzido na baseline; não houve correção indiscriminada. O schema reconstruído pelo próprio bootstrap legado requer campo institucional inativado_em na fixture sintética; isso não presume equivalência com a produção. Relatório externo detalha os efeitos estruturais e limites. Sem implantação, commit ou push; qualquer publicação depende de autorização posterior.
+
+Reconciliação do motor TRCS puro portado com regras R1 posteriores, especialmente resultados brutos superiores a 100%, permanece pendência futura. Metodologia não alterada. Ressalvas RLS/rollback, core/ledger/privilégios, oito testes POSIX e notebook preservadas.
