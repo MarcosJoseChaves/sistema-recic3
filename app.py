@@ -93,6 +93,11 @@ app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 64 * 1024 * 1024  # Limite de 64MB
 app.secret_key = os.getenv('SECRET_KEY', 'chave_secreta_padrao_dev')
 
+# ESG-MAZ: opt-in consultivo, sem persistência ou inicialização de banco.
+from modulos.esg.integracao_maz import ler_flag_maz, configurar_maz_nativo, adicionar_cartao_maz
+app.config['ESG_MAZ_NATIVE_ENABLED'] = ler_flag_maz(os.getenv('ESG_MAZ_NATIVE_ENABLED'))
+configurar_maz_nativo(app)
+
 cloudinary_setup_error = None
 cloudinary_last_error = None
 
@@ -1758,7 +1763,9 @@ def garantir_estrutura_documentos():
 migrar_dados_antigos_produtos()
 
 class User(UserMixin):
-    def __init__(self, id, username, role, uvr_acesso):
+    def __init__(self, id, username, role, uvr_acesso, maz_ativo=None, maz_inativado_em="__MAZ_AUSENTE__"):
+        self.maz_ativo = maz_ativo
+        self.maz_inativado_em = maz_inativado_em
         self.id = id
         self.username = username
         username_norm = str(username or "").strip().lower()
@@ -2095,10 +2102,17 @@ def load_user(user_id):
     try:
         conn = conectar_banco()
         cur = conn.cursor()
-        cur.execute("SELECT id, username, role, uvr_acesso FROM usuarios WHERE id = %s", (user_id,))
+        maz_enabled = app.config.get('ESG_MAZ_NATIVE_ENABLED') is True
+        if maz_enabled:
+            # JSONB permite ausência dos campos: o gate MAZ nega sem alterar o login legado.
+            cur.execute("SELECT id, username, role, uvr_acesso, to_jsonb(usuarios) -> 'ativo', CASE WHEN to_jsonb(usuarios) ? 'inativado_em' THEN to_jsonb(usuarios) ->> 'inativado_em' ELSE '__MAZ_AUSENTE__' END FROM usuarios WHERE id = %s", (user_id,))
+        else:
+            cur.execute("SELECT id, username, role, uvr_acesso FROM usuarios WHERE id = %s", (user_id,))
         data = cur.fetchone()
         if data:
-            return User(id=data[0], username=data[1], role=data[2], uvr_acesso=data[3])
+            return User(id=data[0], username=data[1], role=data[2], uvr_acesso=data[3],
+                        maz_ativo=data[4] if maz_enabled else None,
+                        maz_inativado_em=data[5] if maz_enabled else None)
     except Exception as exc:
         app.logger.error(f"Erro ao carregar usuário da sessão: {exc}")
     finally:
@@ -2615,6 +2629,7 @@ def index():
             "badge": "Passo 1 disponível",
         },
     ]
+    adicionar_cartao_maz(app, modulos)
     return render_template("modulos.html", usuario=current_user, modulos=modulos)
 
 
