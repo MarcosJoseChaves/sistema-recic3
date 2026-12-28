@@ -1,0 +1,110 @@
+{
+  "missao": "F05.3",
+  "data_cliente": "2026-12-28",
+  "avanco_formal": 76,
+  "homologacao_f05_2": "com ressalvas",
+  "worktree": "C:\\Users\\marco\\recic3_maz_persistencia\\.worktrees\\f05_2",
+  "branch": "feat/recic3-integrada-f05-2",
+  "checkpoint_f05_2": "c6af90aa40e8ebbd6d5223fd9e022955133b0f82",
+  "checkpoint_operacional": "commit subsequente que contem este arquivo; consultar git log -2",
+  "regressoes_startup": {
+    "total": 5,
+    "aprovados": 5,
+    "tempo_segundos": 7.627,
+    "casos": [
+      "real_import_health_first_request_and_setup_have_no_database",
+      "configuration_error_never_logs_secret_or_its_prefix",
+      "ouvidoria_get_no_longer_seeds_or_reconciles",
+      "portal_and_native_management_do_not_require_contract_consultations",
+      "maz_without_contractual_schema_or_contract_modules"
+    ]
+  },
+  "postgres": {
+    "arquivo": "RECIC3_F05_3_POSTGRES.json",
+    "checks_aprovados": 8,
+    "todos_aprovados": true,
+    "cluster_parado": true,
+    "python_testado": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "postgres_testado": "17.2",
+    "cloudinary": "somente storage sintetico; sem acesso externo"
+  },
+  "evidencia_reutilizada": {
+    "testes_f05_2": 59,
+    "reexecutados": false
+  },
+  "preservacao": {
+    "pacote_contratual_102_arquivos": true,
+    "diff_pacote_contratual_vazio": true,
+    "requisitos_e_procfile_preservados": true,
+    "flags_novas_default_false": true,
+    "bloqueios_esg_preservados": true
+  },
+  "rollback": {
+    "patch": "operacao/rollback_master_sem_autosql.patch",
+    "check_aprovado": true,
+    "base": "a08248c194e055e3904f795f48745a08bba50375",
+    "aplicado_em_branch_anterior": false,
+    "limite": "Smoke test/build do artefato de retorno ainda devem preceder qualquer publicacao autorizada."
+  },
+  "artefatos": [
+    {
+      "arquivo": "app.py",
+      "sha256": "5569af52c46e3fade9621dcae18dce4b29847917a8d99be7f4c5f40e553cabe3"
+    },
+    {
+      "arquivo": "RECIC3_F05_3_HOMOLOGACAO_F05_2.md",
+      "sha256": "308f0a385377f2a4f5f30f2d95068894fe3646a58731b940ae590f9809f117bb"
+    },
+    {
+      "arquivo": "RECIC3_F05_3_PREPARACAO_OPERACIONAL.md",
+      "sha256": "4272a361941fb415c2a99d994267dd9d5a397b773517a15479397e23b573b5c5"
+    },
+    {
+      "arquivo": "RECIC3_F05_3_POSTGRES.json",
+      "sha256": "6049b334176412961a1e0a5eca872b90194ad8d1d215855fc91d210d3deaa586"
+    },
+    {
+      "arquivo": "tests/test_f05_3_startup.py",
+      "sha256": "b0d3317fbbb04b8de483ac5f99a6f9f427e9bdec13f9a8d90dfcaf802878628c"
+    },
+    {
+      "arquivo": "operacao/__init__.py",
+      "sha256": "cc231bfc003164fdd3e24d32883b9dcedc46e5431518a71b1f5cc7dbdf119752"
+    },
+    {
+      "arquivo": "operacao/IMPLANTACAO_E_RETORNO.md",
+      "sha256": "9861340768287b75eae12fe5b1645e7b0ef56f3c04ddb5f517e47b63ee5e84d0"
+    },
+    {
+      "arquivo": "operacao/migracoes_contratuais.py",
+      "sha256": "6f7925e003ad39394887f120c8c2fcaf1cec631a4c2136d68f472caed0000ebf"
+    },
+    {
+      "arquivo": "operacao/RENDER_CLOUDINARY.md",
+      "sha256": "b4befd5af8c2c8852c87316779bf85981902d84622f7870be62fa5c5c8dcb99f"
+    },
+    {
+      "arquivo": "operacao/rollback_master_sem_autosql.patch",
+      "sha256": "eb43fe677284b5a84b25cb558fdad96bfd8d7d9056be325aa31b3c2abe75bf59"
+    },
+    {
+      "arquivo": "operacao/validar_postgres_descartavel.py",
+      "sha256": "84e2cb855fbc67808f0fe9126037c7707c8ff4b8331306651e52d9c28a63e3dd"
+    }
+  ],
+  "acoes_nao_realizadas": [
+    "acesso_banco_producao",
+    "push",
+    "merge_master",
+    "alteracao_Render",
+    "deploy",
+    "F05.4"
+  ],
+  "validacao_final": {
+    "allowlist_staged": 11,
+    "diff_check_codigo_e_documentos": true,
+    "patch_legado_conferido_por_git_apply_check": true,
+    "nota_patch": "Contexto e linhas removidas preservam whitespace da master; patch validado semanticamente em copia local.",
+    "todas_evidencias_hashes_conferidos": true
+  }
+}

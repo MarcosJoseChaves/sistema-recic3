@@ -1,0 +1,270 @@
+{
+  "missao": "F05.3",
+  "data_cliente": "2026-12-28",
+  "avanco_formal": 76,
+  "cluster": ".local\\f05_3_pg_5d764878776d414e973fdc10370b5245",
+  "host": "127.0.0.1",
+  "porta": 62199,
+  "banco": "recic3_f05_3_5d764878776d414e973fdc10370b5245",
+  "dados": "exclusivamente sintéticos",
+  "checks": {
+    "selecao_003_fecha_001_002_e_reverte": true,
+    "ddl_lote_11_rollback_atomico": true,
+    "onze_migrations_aplicadas_em_ordem": true,
+    "referencia_inexistente_negada_sem_gravar": true,
+    "crud_contrato_instrumento_fiscalizacao_documento_medicao_ateste": true,
+    "escrita_http_real_com_flag_csrf_e_postgres_descartavel": true,
+    "login_admin_sessao_perfis_revogacao_http_postgres": true,
+    "reversao_total_sem_cascade_preserva_usuarios": true
+  },
+  "migrations": [
+    {
+      "numero": 1,
+      "arquivo": "001_criar_fc_empresas.sql",
+      "sha256": "0e41046b3d4e1c0a2e3b7ffa87bbce03f8111fce5b4a8b413350cc18bfd3de52",
+      "tabelas": [
+        "fc_empresas"
+      ],
+      "referencias": [
+        "usuarios"
+      ],
+      "dependencias": [],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 2,
+      "arquivo": "002_criar_fc_servidores.sql",
+      "sha256": "efcc5a2f533ec35b3e684d21aa5ea20adeb7c3f247f1bc926240b250c8753863",
+      "tabelas": [
+        "fc_servidores"
+      ],
+      "referencias": [
+        "usuarios"
+      ],
+      "dependencias": [],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 3,
+      "arquivo": "003_criar_fc_contratos.sql",
+      "sha256": "5269247b8d9cf57a9bb80b071d375dc9b05ec2a30f2f98624224d8fb10dc414d",
+      "tabelas": [
+        "fc_contratos",
+        "fc_contrato_responsaveis"
+      ],
+      "referencias": [
+        "fc_contratos",
+        "fc_empresas",
+        "fc_servidores",
+        "usuarios"
+      ],
+      "dependencias": [
+        1,
+        2
+      ],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 4,
+      "arquivo": "004_criar_fc_aditivos.sql",
+      "sha256": "dfada8b46efd809cdfedbedfe61ce6808e4d8b8545eb474fa831e2b90d8ce846",
+      "tabelas": [
+        "fc_aditivos"
+      ],
+      "referencias": [
+        "fc_contratos",
+        "usuarios"
+      ],
+      "dependencias": [
+        3
+      ],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 5,
+      "arquivo": "005_criar_fc_documentos.sql",
+      "sha256": "65c5738e8fe4b41c64c13da2f4341bb7c3453b1831a645a4924b7972ed1b4dbf",
+      "tabelas": [
+        "fc_documentos"
+      ],
+      "referencias": [
+        "fc_aditivos",
+        "fc_contratos",
+        "usuarios"
+      ],
+      "dependencias": [
+        3,
+        4
+      ],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 6,
+      "arquivo": "006_criar_fc_planilhas_orcamentarias.sql",
+      "sha256": "d39cbb3c6c2ee70fdfde21bf46c74cd632bb9f0e61235c9bbf961939ba60f6f2",
+      "tabelas": [
+        "fc_planilhas_orcamentarias",
+        "fc_planilha_itens"
+      ],
+      "referencias": [
+        "fc_aditivos",
+        "fc_contratos",
+        "fc_planilhas_orcamentarias",
+        "usuarios"
+      ],
+      "dependencias": [
+        3,
+        4
+      ],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 7,
+      "arquivo": "007_criar_fc_ativos_contratuais.sql",
+      "sha256": "074d1707a65dcbb9fd9b698c403248926a215aaff65db727fc00a4e53d71864b",
+      "tabelas": [
+        "fc_ativos_contratuais",
+        "fc_ativo_vinculos"
+      ],
+      "referencias": [
+        "fc_ativos_contratuais",
+        "fc_contratos",
+        "fc_empresas",
+        "usuarios"
+      ],
+      "dependencias": [
+        1,
+        3
+      ],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 8,
+      "arquivo": "008_criar_fc_fiscalizacoes_ocorrencias.sql",
+      "sha256": "a986946f0fc8e007333315d60f112a3423f3d2627b26aae7d09f8f6b26ffc2a8",
+      "tabelas": [
+        "fc_fiscalizacoes",
+        "fc_ocorrencias",
+        "fc_ocorrencia_acompanhamentos"
+      ],
+      "referencias": [
+        "fc_ativos_contratuais",
+        "fc_contratos",
+        "fc_fiscalizacoes",
+        "fc_ocorrencias",
+        "fc_servidores",
+        "usuarios"
+      ],
+      "dependencias": [
+        2,
+        3,
+        7
+      ],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 9,
+      "arquivo": "009_criar_fc_fiscalizacao_eventos.sql",
+      "sha256": "533e6d80e9f52dc1ab45ef64cd449fe18fe3edcada1fcd2fa128623594f6bdee",
+      "tabelas": [
+        "fc_fiscalizacao_eventos"
+      ],
+      "referencias": [
+        "fc_fiscalizacoes",
+        "usuarios"
+      ],
+      "dependencias": [
+        8
+      ],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 10,
+      "arquivo": "010_criar_fc_medicoes.sql",
+      "sha256": "4213b86e4307d6165fa5d7719a1534a898ea167dd9addec23b323e48e1140134",
+      "tabelas": [
+        "fc_medicoes",
+        "fc_medicao_itens",
+        "fc_medicao_ajustes",
+        "fc_medicao_documentos",
+        "fc_medicao_eventos"
+      ],
+      "referencias": [
+        "fc_contratos",
+        "fc_documentos",
+        "fc_fiscalizacoes",
+        "fc_medicoes",
+        "fc_ocorrencias",
+        "fc_planilha_itens",
+        "fc_servidores",
+        "usuarios"
+      ],
+      "dependencias": [
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "externas": [
+        "usuarios"
+      ]
+    },
+    {
+      "numero": 11,
+      "arquivo": "011_criar_fc_atestes.sql",
+      "sha256": "f12bec481bc688b636f32878da118e6bb3800b946daa008eeab309858cff06c0",
+      "tabelas": [
+        "fc_atestes",
+        "fc_ateste_notas_fiscais",
+        "fc_ateste_documentos",
+        "fc_ateste_eventos"
+      ],
+      "referencias": [
+        "fc_atestes",
+        "fc_documentos",
+        "fc_medicoes",
+        "fc_servidores",
+        "usuarios"
+      ],
+      "dependencias": [
+        2,
+        5,
+        10
+      ],
+      "externas": [
+        "usuarios"
+      ]
+    }
+  ],
+  "ids_sinteticos": {
+    "empresa": 1,
+    "servidor": 1,
+    "contrato": 1,
+    "aditivo": 1,
+    "fiscalizacao": 1,
+    "documento": 1,
+    "medicao": 1,
+    "ateste": 1
+  },
+  "todos_aprovados": true,
+  "cluster_parado": true
+}
