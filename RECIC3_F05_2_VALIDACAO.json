@@ -1,0 +1,684 @@
+{
+  "missao": "F05.2",
+  "data_cliente": "2026-12-27",
+  "avanco_formal_homologado": 70,
+  "checks": {
+    "worktree_base_master": true,
+    "branch_independente": true,
+    "original_head_f04": true,
+    "original_tracked_preservado": true,
+    "original_indice_preservado": true,
+    "origin_restauracao_preservado": true,
+    "f05_1_c_fontes_preservadas": true,
+    "master_todos_arquivos_exceto_app_preservados": true,
+    "pacote_completo_102_presentes": true,
+    "servicos_rotas_validadores_migrations_main_intactos": true,
+    "requisitos_procfile_preservados": true,
+    "nenhum_candidato_ou_env_novo": true,
+    "diff_check": true,
+    "59_testes_aprovados": true,
+    "17_telas_sinteticas_exportadas": true,
+    "http_previa_css_upload_e_post": true,
+    "sintaxe_python": true
+  },
+  "todos_aprovados": true,
+  "testes": {
+    "regressoes_f01_f04": {
+      "total": 50,
+      "aprovados": 50,
+      "tempo_segundos": 67.607
+    },
+    "composicao_integrada": {
+      "total": 9,
+      "aprovados": 9,
+      "tempo_segundos": 41.848
+    },
+    "total_aprovados": 59,
+    "historicos_reexecutados": false
+  },
+  "artefatos": [
+    {
+      "arquivo": "app.py",
+      "bytes": 632021,
+      "sha256": "0ab2d2bf2ba94992b379c46cdec80ed71d6cfb2198fa901e387b84a9062732eb"
+    },
+    {
+      "arquivo": "RECIC3_F05_2_CONSOLIDACAO.md",
+      "bytes": 8665,
+      "sha256": "24e073f66f55e823ac7816771317abfd4e90a690568aff2e137c226061820dfb"
+    },
+    {
+      "arquivo": "RECIC3_F05_2_ORIGENS.json",
+      "bytes": 28216,
+      "sha256": "c04040780fceb93df87f90f7c744dd1c116d265aa15ec3fb347f44ecbc00eb90"
+    },
+    {
+      "arquivo": "logging_operacional.py",
+      "bytes": 21527,
+      "sha256": "b48421241704d28a5fbcef6397cd373be1bbdefc87083d184af39e5f08cad299"
+    },
+    {
+      "arquivo": "modulos/admin_consultas_contratuais/__init__.py",
+      "bytes": 187,
+      "sha256": "17b6d412066f12c8b5e225cf00e122a13e3087d96fa2161cae66a498e7cf7246"
+    },
+    {
+      "arquivo": "modulos/admin_consultas_contratuais/blueprint.py",
+      "bytes": 4940,
+      "sha256": "e1922e913116715a6edf1e90b727aaee725ab7939adacba944ee355a3697c2bf"
+    },
+    {
+      "arquivo": "modulos/admin_consultas_contratuais/consulta.py",
+      "bytes": 3115,
+      "sha256": "ebce5dcd63e165ee1fe13e03443ab11793bc8c3665da1d52aa33b93b463ea35a"
+    },
+    {
+      "arquivo": "modulos/admin_consultas_contratuais/execucao.py",
+      "bytes": 5752,
+      "sha256": "ce684848820cdadfed9663509b9d65ead82aca7780738a2be0df70c4fcb2aa64"
+    },
+    {
+      "arquivo": "modulos/admin_portal.py",
+      "bytes": 6252,
+      "sha256": "8388e5ab024ec3854ce48b4948961239cb1b52b445a36d9dd43ceb0b4910b16c"
+    },
+    {
+      "arquivo": "modulos/esg/REFERENCIAS_F04.json",
+      "bytes": 1412,
+      "sha256": "65a8fae6c76a53e9e9d170075efd115eb1ea445130f24198e22e76217fb7a674"
+    },
+    {
+      "arquivo": "modulos/esg/painel_admin.py",
+      "bytes": 7246,
+      "sha256": "566930e60b51d2944b50addae42f49c40688f2362bbd0b28515103a848bc8b8e"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/__init__.py",
+      "bytes": 148,
+      "sha256": "821050d1350583f40253462f2f2442a1085079df95da754377900f5195033732"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/blueprint.py",
+      "bytes": 2119,
+      "sha256": "8a07513c4fddf57d8cae31b2fff5938af52c529e79aa603fe66365ce035cbf81"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/001_criar_fc_empresas.sql",
+      "bytes": 1095,
+      "sha256": "0e41046b3d4e1c0a2e3b7ffa87bbce03f8111fce5b4a8b413350cc18bfd3de52"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/002_criar_fc_servidores.sql",
+      "bytes": 920,
+      "sha256": "efcc5a2f533ec35b3e684d21aa5ea20adeb7c3f247f1bc926240b250c8753863"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/003_criar_fc_contratos.sql",
+      "bytes": 3320,
+      "sha256": "5269247b8d9cf57a9bb80b071d375dc9b05ec2a30f2f98624224d8fb10dc414d"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/004_criar_fc_aditivos.sql",
+      "bytes": 2224,
+      "sha256": "dfada8b46efd809cdfedbedfe61ce6808e4d8b8545eb474fa831e2b90d8ce846"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/005_criar_fc_documentos.sql",
+      "bytes": 2750,
+      "sha256": "65c5738e8fe4b41c64c13da2f4341bb7c3453b1831a645a4924b7972ed1b4dbf"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/006_criar_fc_planilhas_orcamentarias.sql",
+      "bytes": 3808,
+      "sha256": "d39cbb3c6c2ee70fdfde21bf46c74cd632bb9f0e61235c9bbf961939ba60f6f2"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/007_criar_fc_ativos_contratuais.sql",
+      "bytes": 4461,
+      "sha256": "074d1707a65dcbb9fd9b698c403248926a215aaff65db727fc00a4e53d71864b"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/008_criar_fc_fiscalizacoes_ocorrencias.sql",
+      "bytes": 6337,
+      "sha256": "a986946f0fc8e007333315d60f112a3423f3d2627b26aae7d09f8f6b26ffc2a8"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/009_criar_fc_fiscalizacao_eventos.sql",
+      "bytes": 1647,
+      "sha256": "533e6d80e9f52dc1ab45ef64cd449fe18fe3edcada1fcd2fa128623594f6bdee"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/010_criar_fc_medicoes.sql",
+      "bytes": 9443,
+      "sha256": "4213b86e4307d6165fa5d7719a1534a898ea167dd9addec23b323e48e1140134"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/migrations/011_criar_fc_atestes.sql",
+      "bytes": 6679,
+      "sha256": "f12bec481bc688b636f32878da118e6bb3800b946daa008eeab309858cff06c0"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/permissions.py",
+      "bytes": 1070,
+      "sha256": "1ba022479ecb67d03b91136d2dbbf6d762fd59161e7a012d5a49126c9b6cd690"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/__init__.py",
+      "bytes": 1877,
+      "sha256": "5b2b9f1b9545dce9582b2d6a945b8eb95ac974aabb8a99fed80cabcab1e039ab"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/aditivos.py",
+      "bytes": 8831,
+      "sha256": "ec54cb5f4f8623f32e6cbb8afb848dc5689fa1e37cc6384b5117c093e10f4493"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/atestes.py",
+      "bytes": 16244,
+      "sha256": "54b5624270a7c7adf087c6d6f2fd7d281326ca9f9c3c72337db32b263e483a57"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/ativos.py",
+      "bytes": 12426,
+      "sha256": "994f8e3e8e8a1feaa4fc50c6384ec51ab25b33fdee4be72e72159496d6d3f66b"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/contratos.py",
+      "bytes": 14983,
+      "sha256": "2ad661833d050ca5c038f8069e49dd78d5042a7e4cbd0aea29c56310ca791ab9"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/documentos.py",
+      "bytes": 8992,
+      "sha256": "d828bf3ea46057886708a13c9e31dbca5441ca444156612113ac1dd68bb7c54a"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/empresas.py",
+      "bytes": 8681,
+      "sha256": "beb26090600ac296fdb1359e0eae41178dc0129340a88e5bf886d334738f8114"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/fiscalizacoes.py",
+      "bytes": 10622,
+      "sha256": "2df99b1d1b002575bdda6a61cf13f7130a4d7a1ae72a58f3faa919d8f40925a5"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/medicoes.py",
+      "bytes": 26365,
+      "sha256": "598595011a816ea56107d34a3819135fb9d0c209eccee70754b8cb83b20a0675"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/ocorrencias.py",
+      "bytes": 8497,
+      "sha256": "20abe37a6bad7ce891dbe16e308397aa8e3fbb186940db8dfca1134f6644512b"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/planilhas.py",
+      "bytes": 15976,
+      "sha256": "418e09a18679e282f100b3c800d392c4f7c84aefe163c0fdeced607a8070aa98"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/routes/servidores.py",
+      "bytes": 7810,
+      "sha256": "a9477d78f53412e075ee1c69ae5756973926dd786ba7b5e6973b7e3081f66b1c"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/__init__.py",
+      "bytes": 41,
+      "sha256": "2e4832d94abb65097bff44b29b1f5a2edf8d09d18c27c9083e613dbf876b481c"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/aditivos_service.py",
+      "bytes": 16524,
+      "sha256": "cee809e2c63de726cab987036e1f740a2173983e9b8b210898c826c8de4c7c51"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/atestes_service.py",
+      "bytes": 31244,
+      "sha256": "3e385404db1e26a16a5da16eb1a60214b2410043c3c136db3058dac7b065e99e"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/ativos_service.py",
+      "bytes": 23471,
+      "sha256": "404b71bf156649c7c79bd306af6020dd2f91968612769107c58daa5a12b08694"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/cloudinary_storage.py",
+      "bytes": 5094,
+      "sha256": "7f661ff1fd15b7db3c653a44ca874005bb5d1385151108d09bc4ace0e4326e5c"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/consultas_externas.py",
+      "bytes": 7102,
+      "sha256": "882a041b17f88c6f3c35461a9c17e35c5cf901bf3926e841c107d044c066b9b0"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/contratos_service.py",
+      "bytes": 18585,
+      "sha256": "c9494a73b59378619849f352d097a232777179e2b3cc39e6904dbbebc1995b74"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/documentos_service.py",
+      "bytes": 11847,
+      "sha256": "132a095641ea187ce7d6f81a9b9b295a6b0bb1333530a50fa8faa680c8f1275b"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/empresas_service.py",
+      "bytes": 8300,
+      "sha256": "6e8d932377a87da8c891479263d898af631889c4cc4243521b4c0d4193beb6fe"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/fiscalizacoes_service.py",
+      "bytes": 16369,
+      "sha256": "08638c04bf6e9fe2c979d4b49aca138488007077b3cf50cc2531d01ef3a09ec7"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/medicoes_service.py",
+      "bytes": 42208,
+      "sha256": "c39df1a3e6c7f7195f0d258d7571ed3c09cd97c80c103e5ce25d8b3c17e341d2"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/ocorrencias_service.py",
+      "bytes": 15629,
+      "sha256": "83ad0ba0a8024aace3f47435ef1d4a3ce40302010d392daeac94b107aa7d6aa0"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/planilhas_service.py",
+      "bytes": 27954,
+      "sha256": "8f1f817f00dad0026d570fbb8cbf571de45c1ecfea6d5021f7c0f5267f31bec7"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/services/servidores_service.py",
+      "bytes": 7635,
+      "sha256": "b3c5270602b08e96e4a032e903495b14af48552da51697dc68a889eb75c2cad2"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/static/css/modulo.css",
+      "bytes": 3357,
+      "sha256": "6dd465dd6c04b2bd377083e33bb5f3af08728b95eb0eb016f73ad6fe21736890"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/static/js/documentos_form.js",
+      "bytes": 587,
+      "sha256": "e61540813287c2cb908c7391ad2e322cdb013ec4410095e3bdd9fbd50ddcd7c8"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/static/js/empresas.js",
+      "bytes": 3123,
+      "sha256": "289a25586ae7942e1215149f1bf66425001dbe4c8e1459e9c37d93ae9fcaf76e"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/aditivos/detalhe.html",
+      "bytes": 5551,
+      "sha256": "e13c88a226605d24d081103f06b0f332d54691199271a314f354d07bdf852a91"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/aditivos/form.html",
+      "bytes": 6754,
+      "sha256": "476077543e27c6cb8a580e5bda18e18499c1c31957ac3164b7031432bee050a4"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/aditivos/lista.html",
+      "bytes": 4647,
+      "sha256": "ad4ded25b24fc0483d6b81c3e6c10433675e8803092a664f4e64f0ca229ca85e"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/atestes/acao_form.html",
+      "bytes": 1439,
+      "sha256": "095249e9c01cce49d52c12ed53f6b070cc2dccbba2ba90a735589c384c650214"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/atestes/detalhe.html",
+      "bytes": 9502,
+      "sha256": "2a939d1745c5360a8372aa861163380256d62d2b51ff989525f0a40ecff55603"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/atestes/documento_form.html",
+      "bytes": 1520,
+      "sha256": "9b976867192c3abbf18cd7c52a4b453b14fc9e4347b6b9c3839deb0b588ac13b"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/atestes/form.html",
+      "bytes": 2433,
+      "sha256": "054dff12806e8987c3e84d17debf4e476ce907892f0cca1ddc117e31c2a97a56"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/atestes/lista.html",
+      "bytes": 5330,
+      "sha256": "d60fd86c2d06692d561d933f816c0d77d16913389c2812d2d3e12d21dd498f10"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/atestes/nota_form.html",
+      "bytes": 2794,
+      "sha256": "0c84ca0c096a58085b90051e7c3879d477c9861fb6dd217c967be48c9d22f6a8"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/ativos/detalhe.html",
+      "bytes": 5705,
+      "sha256": "8865ba17099729f43a306b06770d158af6ea9c28371bc8ae3616408171205e1d"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/ativos/form.html",
+      "bytes": 4744,
+      "sha256": "789d4e051d0954e673b9b4d1f7ca79f346ff14978fb1b188172e38d79b1abf7e"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/ativos/lista.html",
+      "bytes": 5430,
+      "sha256": "896e6ee9dbce75ccffaa7541d4aaa1cc3b8aac5a770402b38be32a37ea0a0549"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/ativos/vinculo_form.html",
+      "bytes": 2388,
+      "sha256": "f5e6d9a1c900184491521de4b8b2fd6282499324ecf6dd11334fbe23b07a197f"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/ativos/vinculos_lista.html",
+      "bytes": 2063,
+      "sha256": "aee549327c773040bb8336073fb9f5960a20421bcc03dbe985cbec39ab666027"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/contratos/detalhe.html",
+      "bytes": 23864,
+      "sha256": "c079dc543a30ae906717207b73c5af89001742f143051aeee67fcb8453fdc987"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/contratos/form.html",
+      "bytes": 9571,
+      "sha256": "5da4171279d9a632d2e28bd4cc34b54aacf52ce2132311d3e1daaadb6c9087d4"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/contratos/lista.html",
+      "bytes": 6815,
+      "sha256": "894a8fa447635537fe51e3a9a1dcf2f1e9c8b0af3499f8ae74fb5a5955d7c799"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/documentos/detalhe.html",
+      "bytes": 3397,
+      "sha256": "ef05201d1a0bd3d422625eeda760b123880abc3472ec36b4a0b7f764a52b2a1a"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/documentos/form.html",
+      "bytes": 3536,
+      "sha256": "74ccdbe0af3528b7ae4d1fa21f0f436847454cc6c630ea3e4f1b1a69fed5a4ec"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/documentos/lista.html",
+      "bytes": 4192,
+      "sha256": "3487ba9ee9f493785c32733931b9cd4863ed9a048d8b8db85efe0847fed1a9f8"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/empresas/detalhe.html",
+      "bytes": 3498,
+      "sha256": "da107005d956e2fb3c70fd4e668ac1d813988f4c0f48ddf6651a972c922b4b76"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/empresas/form.html",
+      "bytes": 6786,
+      "sha256": "db56ece5cef4ab6b90fcdc641a343c39e58d2d929a92203f68bf29ff580d2cbe"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/empresas/lista.html",
+      "bytes": 3929,
+      "sha256": "5868bc66e4abfd497b471cfe5164c83ca7655637e72c854fd42167e41a38fe07"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/fiscalizacoes/detalhe.html",
+      "bytes": 4462,
+      "sha256": "7e6befc27304c3534f86d02d7ecd8bec5f00ff82472cfd8c7a1a453d4de3275a"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/fiscalizacoes/evento_form.html",
+      "bytes": 1860,
+      "sha256": "e68be24991242516f42faf420035f415c717474851ca468a0b2e00b380d606ee"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/fiscalizacoes/form.html",
+      "bytes": 3206,
+      "sha256": "e904c01787720b85e3932890d822bc70f40c571c1dea835e959eecedcd646f10"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/fiscalizacoes/lista.html",
+      "bytes": 4017,
+      "sha256": "8681863859fd237d177072c3e36cd53f0134f4676e5c994bd29bfc93efd292ff"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/layout.html",
+      "bytes": 2866,
+      "sha256": "fd45952813aa9d07384da132681258f665c1409a89117da6c112c9afdc291931"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/medicoes/acao_form.html",
+      "bytes": 1208,
+      "sha256": "83d811f1a1b08016a551fef02e286efe3c7fad74f07df8f2e4e871ed6ea503b5"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/medicoes/ajuste_form.html",
+      "bytes": 2551,
+      "sha256": "ef56b267f9c9d3374f84b898b99a2a8339fed9ae48df542e9907f6ce99a7c0ae"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/medicoes/detalhe.html",
+      "bytes": 13793,
+      "sha256": "b4af009dfcb5c4d2bbecba9df6121bdd6cc18aba5b092ff731c9734c99fe6987"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/medicoes/documento_form.html",
+      "bytes": 1654,
+      "sha256": "a996832f97efde59c1029f6b9100afa2fc4e6e418f962d82278a73c90873b71f"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/medicoes/documento_upload_form.html",
+      "bytes": 2973,
+      "sha256": "4df6958cb79453c9f1f57d4e6f64e4c50e7a59ada97eaa8e7fed3126cae33edc"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/medicoes/form.html",
+      "bytes": 3065,
+      "sha256": "492269bfbd6f5eb4c2fa3e1ad4c57ed155a852848c54ce72bc3ef5d4c6d17597"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/medicoes/item_form.html",
+      "bytes": 3319,
+      "sha256": "37aa75d48c8b6e96963a463b4616e7d58b9b85efec7fd603d6116afadff00c4f"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/medicoes/lista.html",
+      "bytes": 5661,
+      "sha256": "02965879e6d3dd99f519b33a33d48c4f7d00f9e112629c6f908a4af99b421359"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/ocorrencias/acompanhamento_form.html",
+      "bytes": 2442,
+      "sha256": "63acf4f102cad365410ee05c35a35955baa26da513356ad679aac23dfa4af948"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/ocorrencias/detalhe.html",
+      "bytes": 3384,
+      "sha256": "db2d93d19871c3087d52c7937fcf97322231b81c0eebcfd0656090acdd00b411"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/ocorrencias/form.html",
+      "bytes": 4124,
+      "sha256": "cb1a3e04f80b623b800f0c5e1e5b8acc91980e65d5aebd74901c1c007226db70"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/ocorrencias/lista.html",
+      "bytes": 4020,
+      "sha256": "caed6462f07161ac3de11fa73ee5afce4f5ffe6cfc52f0027c11e9839f242a0f"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/painel.html",
+      "bytes": 3002,
+      "sha256": "4b78074a86a81c0e872087dffdbccd7860b0b23fb14f15dea0c2eff78d987fba"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/planilhas/detalhe.html",
+      "bytes": 7144,
+      "sha256": "0030a87676d936bd86ae2e27998ca0cbc63c3ecf7cf5c98d3129d7a95f64fec7"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/planilhas/form.html",
+      "bytes": 3618,
+      "sha256": "c54b6c6232e7a9b4bf10a1721e4e9917741d2f2d5d1717e8866ebb712b61117d"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/planilhas/item_form.html",
+      "bytes": 3134,
+      "sha256": "e725e16b4efe71a6f8cbf2515155985f546ed94a24386f805f337ed7880c1e04"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/planilhas/lista.html",
+      "bytes": 3988,
+      "sha256": "b6b5836fa865852d049aa7613f90bcb8bb4fe2ed8f91dff91cd60c49aa170c6a"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/servidores/detalhe.html",
+      "bytes": 3337,
+      "sha256": "d23d2748ddcb6fd2659f18a54d95103f7e93e9421f7d01ecfefc47c54d729bf9"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/servidores/form.html",
+      "bytes": 4139,
+      "sha256": "ab1f3bf57b9a3f1024bdbc6cc1bb024846a9e8cc7b7575b1d993c0501c8a39a7"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/templates/fiscalizacao_contratos/servidores/lista.html",
+      "bytes": 5059,
+      "sha256": "62f4cea2ec447fbf9f5e134d72e24b6a9cb84f6ec8e45fc3f8386ecd2c0edb34"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes.py",
+      "bytes": 2736,
+      "sha256": "652675c857f857461cff8971a9c6bc59ae724f89cd54fccde754459bdefc46d3"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_aditivos.py",
+      "bytes": 5858,
+      "sha256": "cbe47a77dea706ca1dd4ffa51507479e02d9bf9268447c1cdde7ee79e53af24f"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_atestes.py",
+      "bytes": 3303,
+      "sha256": "fb5e4fdd94fe97954519e261e4af30888469f5d0a601b0879d17e0a036a4bf2f"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_ativos.py",
+      "bytes": 6195,
+      "sha256": "6394ce134d6a50bd5823461b60e11aa80e955c5cc7622eb658977e8ce42cc411"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_contratos.py",
+      "bytes": 6169,
+      "sha256": "040589593db52ab993cccd91cf9309bc31307d5e1c7227bb7fe29cc8edfa34b0"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_documentos.py",
+      "bytes": 6490,
+      "sha256": "905b41f0256f4e13681ad815efa46829f15c85735fd16adf7573deca92151ab4"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_fiscalizacoes.py",
+      "bytes": 3162,
+      "sha256": "4783c4f819f0bd30ac138584b32dd37b5324a41261f2148c66488c1dd4b0fea8"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_medicoes.py",
+      "bytes": 7031,
+      "sha256": "d29d9c2f0a8e7642571a25eea7baa1af4fe0e2cc1178d96dcb3a44b7845df800"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_ocorrencias.py",
+      "bytes": 5875,
+      "sha256": "d304e188ecc11eb20bfb49d8d7322a159ca9916d073ddc81d6c254b50740210b"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_planilhas.py",
+      "bytes": 5289,
+      "sha256": "19f85af96d950540d22d247fd5acf9235dafbe0a72a4b20329a290bdae32492e"
+    },
+    {
+      "arquivo": "modulos/fiscalizacao_contratos/validacoes_servidores.py",
+      "bytes": 1085,
+      "sha256": "b9749ae34b13d411d115fc40e2ffabfed924d06cbf434a5b80d7195b18e0c839"
+    },
+    {
+      "arquivo": "modulos/integracao_fiscalizacao.py",
+      "bytes": 2249,
+      "sha256": "e92045e6b63b32979280c9c151af1c5060ba563700e5aedab7cd2cbb7646d537"
+    },
+    {
+      "arquivo": "preview_f05_2.py",
+      "bytes": 3276,
+      "sha256": "195298b412dc50730888705bf50b83d8b4002bd39c385fdf31d7c0ca19ace4e6"
+    },
+    {
+      "arquivo": "static/css/admin_integrado.css",
+      "bytes": 1827,
+      "sha256": "2a72ba8824d96f0acf8925d65a0ab6498edd855a118668978d43c568441fe7a5"
+    },
+    {
+      "arquivo": "templates/admin_contratos.html",
+      "bytes": 6825,
+      "sha256": "d423974fe3859a9f85d7712dd798f067f27dd106080e09708637a6930d38f003"
+    },
+    {
+      "arquivo": "templates/admin_execucao.html",
+      "bytes": 10248,
+      "sha256": "343641aaae15238fbfe030e68dee1a416ad73e5bda79a181e45715e8dafbd022"
+    },
+    {
+      "arquivo": "templates/admin_maz.html",
+      "bytes": 8226,
+      "sha256": "f105b4230a029f1adc45bc224677c808e90b3e838c26f64d716ef8b13e16e86f"
+    },
+    {
+      "arquivo": "templates/admin_portal.html",
+      "bytes": 5023,
+      "sha256": "55e9a633fe75afe10c496741cfd2e06e8dedb89cc93b83acccfb9bd590d8da9e"
+    },
+    {
+      "arquivo": "tests/f05_2_support.py",
+      "bytes": 6204,
+      "sha256": "43b1f1703221c490dfc41d5cd0b19232f04918394aa233031b58015aace04692"
+    },
+    {
+      "arquivo": "tests/test_admin_contratos.py",
+      "bytes": 15138,
+      "sha256": "5a75d579f62213b08382eb99d5a6750ea4ddcd03df9c71778ac2a930233d2ed6"
+    },
+    {
+      "arquivo": "tests/test_admin_execucao.py",
+      "bytes": 17240,
+      "sha256": "a4d5820528adeff46457f37c385720f6b4f9f8b326fcac348b7b775235ac7ab7"
+    },
+    {
+      "arquivo": "tests/test_admin_maz.py",
+      "bytes": 12596,
+      "sha256": "1e074a93b75360617b611d755b5abf0599f73235002dceac05349795dfaf6651"
+    },
+    {
+      "arquivo": "tests/test_admin_portal.py",
+      "bytes": 9034,
+      "sha256": "feadffadaf53fce701ca705477c5a52ff3ea4e108a1df9db89982d0d7978c6ee"
+    },
+    {
+      "arquivo": "tests/test_f05_2_integracao.py",
+      "bytes": 6257,
+      "sha256": "0ba510a9e49b351796e404a0ad1f9842920d23f2a0d2697b855ec9a875c2b462"
+    }
+  ],
+  "estado_git": {
+    "worktree_status": "M app.py\n?? RECIC3_F05_2_CONSOLIDACAO.md\n?? RECIC3_F05_2_ORIGENS.json\n?? logging_operacional.py\n?? modulos/admin_consultas_contratuais/\n?? modulos/admin_portal.py\n?? modulos/esg/REFERENCIAS_F04.json\n?? modulos/esg/painel_admin.py\n?? modulos/fiscalizacao_contratos/\n?? modulos/integracao_fiscalizacao.py\n?? preview_f05_2.py\n?? static/css/\n?? templates/admin_contratos.html\n?? templates/admin_execucao.html\n?? templates/admin_maz.html\n?? templates/admin_portal.html\n?? tests/f05_2_support.py\n?? tests/test_admin_contratos.py\n?? tests/test_admin_execucao.py\n?? tests/test_admin_maz.py\n?? tests/test_admin_portal.py\n?? tests/test_f05_2_integracao.py",
+    "alteracoes_tracked": "17\t0\tapp.py",
+    "indice": ""
+  },
+  "limites": [
+    "sem SQL real ou migrations",
+    "sem push, merge ou deploy",
+    "schema e configuracao Render nao verificados",
+    "sem inspecao visual por navegador",
+    "previa nao equivale a homologacao de producao"
+  ],
+  "f05_3_iniciada": false
+}

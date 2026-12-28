@@ -2630,6 +2630,8 @@ def index():
         },
     ]
     adicionar_cartao_maz(app, modulos)
+    from modulos.admin_portal import adicionar_cartao_admin
+    adicionar_cartao_admin(app, modulos)
     return render_template("modulos.html", usuario=current_user, modulos=modulos)
 
 
@@ -14505,6 +14507,21 @@ def sucesso_conta_corrente(): return pagina_sucesso_base("Sucesso", "Conta Corre
 def sucesso_denuncia(): return pagina_sucesso_base("Sucesso", "Denúncia registrada com sucesso!")
 @app.route("/sucesso_epi")
 def sucesso_epi(): return pagina_sucesso_base("Sucesso", "EPI cadastrado com sucesso!")
+
+from modulos.admin_portal import configurar_portal_admin, habilitado as admin_portal_habilitado
+app.config['ADMIN_PORTAL_ENABLED'] = admin_portal_habilitado(os.getenv('ADMIN_PORTAL_ENABLED'))
+configurar_portal_admin(app, conectar_banco, exigir_admin)
+from modulos.admin_consultas_contratuais import criar_blueprint_admin_contratos
+app.config['ADMIN_CONTRATOS_ENABLED'] = admin_portal_habilitado(os.getenv('ADMIN_CONTRATOS_ENABLED'))
+app.config['ADMIN_EXECUCAO_ENABLED'] = admin_portal_habilitado(os.getenv('ADMIN_EXECUCAO_ENABLED'))
+app.register_blueprint(criar_blueprint_admin_contratos(conectar_banco, exigir_admin), url_prefix='/admin/portal/contratos')
+from modulos.esg.painel_admin import configurar_painel_admin_maz
+app.config['ADMIN_MAZ_ENABLED'] = admin_portal_habilitado(os.getenv('ADMIN_MAZ_ENABLED'))
+configurar_painel_admin_maz(app, exigir_admin)
+from modulos.integracao_fiscalizacao import configurar_gestao_contratual
+app.config['FISCALIZACAO_CONTRATOS_ENABLED'] = admin_portal_habilitado(os.getenv('FISCALIZACAO_CONTRATOS_ENABLED'))
+app.config['FISCALIZACAO_CONTRATOS_WRITE_ENABLED'] = admin_portal_habilitado(os.getenv('FISCALIZACAO_CONTRATOS_WRITE_ENABLED'))
+configurar_gestao_contratual(app, conectar_banco, exigir_admin)
 
 if __name__ == "__main__":
     import logging

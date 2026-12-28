@@ -1,0 +1,42 @@
+{% extends 'admin_portal.html' %}
+{% block titulo %}Marechal Aterro Zero — ESG{% endblock %}
+{% block subtitulo %}Visão integrada do catálogo metodológico e da disponibilidade das fontes. Consulta ADMIN, sem cálculo ou publicação de indicadores oficiais.{% endblock %}
+{% block conteudo %}
+<nav aria-label="Navegação ESG-MAZ ADMIN"><a href="{{ url_for('admin_portal.inicio') }}">Portal ADMIN</a> · <a href="{{ url_for('admin_maz.painel') }}">Indicadores e fontes</a> · <a href="{{ url_for('admin_maz.materialidade') }}">Dupla materialidade</a></nav>
+<article style="margin-top:24px"><h2>Visão geral</h2><p>O Marechal Aterro Zero reúne os temas de recuperação de resíduos, inclusão socioprodutiva e governança presentes no catálogo existente. As dimensões ESG e definições deste recorte são propostas, sem aprovação institucional presumida.</p><p class="warning">RF-1A e 10.2C: NO-GO OPERACIONAL. A31.02: publicação efetiva bloqueada. 18D.3 e demais gates preservados, sem promoção de candidatos.</p><p>Versão do catálogo: <strong>{{ catalogo.versao }}</strong>. {{ catalogo.origem_especificacao }}</p></article>
+<div class="grid indicadores">
+  <article><h2>Indicadores definidos</h2><div class="total">{{ todos|length }}</div><p>Definições propostas do catálogo existente</p></article>
+  <article><h2>Motores implementados</h2><div class="total">{{ todos|selectattr('motor_implementado')|list|length }}</div><p>Motor não implica cálculo disponível</p></article>
+  <article><h2>Indicadores com fonte integrada</h2><div class="total">{{ todos|selectattr('fonte_integrada')|list|length }}</div><p>Integração ao indicador não estabelecida</p></article>
+  <article><h2>Indicadores com resultado homologado</h2><div class="total">{{ todos|selectattr('resultado_homologado')|list|length }}</div><p>Não há valores ESG disponíveis</p></article>
+</div>
+<p class="muted">As contagens descrevem o catálogo e as etapas de implementação; não são resultados, índices de desempenho ou pontuações ESG.</p>
+{% if materialidade %}
+<section><h2>Dupla materialidade · temas existentes</h2><p>Consulta conceitual dos cinco temas já existentes. Avaliação participativa não realizada; sem pontuações, pesos, posições de matriz ou prioridades homologadas.</p>
+{% for nome, impacto, financeiro, codigos in temas %}<article data-tema="{{ loop.index }}" style="margin-bottom:16px"><h3>{{ nome }}</h3><dl><dt>Impactos socioambientais</dt><dd>{{ impacto }}</dd><dt>Riscos e oportunidades financeiros e institucionais</dt><dd>{{ financeiro }}</dd></dl><p>Indicadores relacionados: {% for codigo in codigos %}<a href="{{ url_for('admin_maz.painel', _anchor=codigo) }}">{{ codigo }}</a> {% endfor %}</p></article>{% endfor %}</section>
+{% else %}
+<section><h2>Etapas independentes</h2><ul><li><strong>Indicador definido:</strong> definição proposta presente no catálogo.</li><li><strong>Motor implementado:</strong> código aritmético existente; somente K01 neste recorte. Não é executado pelo painel.</li><li><strong>Fonte candidata:</strong> componente que pode ser avaliado para reaproveitamento, com limitações explícitas.</li><li><strong>Fonte integrada:</strong> vínculo de dados validado com o indicador. Nenhum estabelecido nesta entrega.</li><li><strong>Cálculo disponível:</strong> requer regra e fontes compatíveis validadas. Indisponível neste recorte.</li><li><strong>Resultado homologado:</strong> requer dados, validação e aprovação próprios. Indisponível neste recorte.</li></ul></section>
+<form method="get">
+  <div><label for="dimensao">Dimensão</label><select id="dimensao" name="dimensao"><option value="">Todas</option>{% for d in dimensoes %}<option value="{{ d.value }}" {% if dimensao == d.value %}selected{% endif %}>{{ 'Governança' if d.value == 'governanca' else d.value|capitalize }}</option>{% endfor %}</select></div>
+  <div><label for="situacao">Situação da definição</label><select id="situacao" name="situacao"><option value="">Todas</option>{% for s in situacoes %}<option value="{{ s.value }}" {% if situacao == s.value %}selected{% endif %}>{{ s.value|replace('_',' ')|capitalize }}</option>{% endfor %}</select></div>
+  <div><label for="etapa">Etapa de disponibilidade</label><select id="etapa" name="etapa"><option value="">Todas</option>{% for codigo, nome in etapas %}<option value="{{ codigo }}" {% if etapa == codigo %}selected{% endif %}>{{ nome }}</option>{% endfor %}</select></div>
+  <button type="submit">Filtrar</button>
+</form>
+<p>{{ indicadores|length }} indicadores na seleção. A1 é alias de K01. Unidades e correspondências ainda não confirmadas permanecem assim identificadas.</p>
+{% for dimensao_item in dimensoes %}
+{% set grupo = indicadores|selectattr('definicao.dimensao', 'equalto', dimensao_item)|list %}
+{% if grupo %}<section aria-label="Dimensão {{ dimensao_item.value }}"><h2>{{ 'Governança' if dimensao_item.value == 'governanca' else dimensao_item.value|capitalize }}</h2>
+{% for item in grupo %}{% set d = item.definicao %}<article id="{{ d.codigo }}" style="margin-bottom:24px">
+<h3>{{ d.codigo }} · {{ d.nome }}</h3><p>Definição: {{ d.situacao.value }} · Motor: {{ 'implementado' if item.motor_implementado else 'pendente' }} · Fonte candidata: {{ 'à avaliação, parcial' if item.fonte_candidata else 'não identificada neste recorte' }} · Fonte integrada: não · Cálculo disponível: não · Resultado homologado: indisponível</p>
+<dl><dt>Definição</dt><dd>{{ d.definicao }}</dd><dt>Metodologia</dt><dd>{{ d.metodologia }}</dd><dt>Unidade / periodicidade / perímetro</dt><dd>{{ d.unidade or 'Não confirmada' }} / {{ d.periodicidade_proposta or 'Não confirmada' }} / {{ d.perimetro or 'Não confirmado' }}</dd><dt>Numerador / denominador</dt><dd>{{ d.numerador or 'Não definido' }} / {{ d.denominador or 'Não definido' }}</dd>
+{% for titulo, valores in [('Fontes necessárias',d.fontes_verificacao),('Qualidade mínima',d.qualidade_minima),('Limitações',d.limitacoes),('Impedimentos',d.impedimentos),('Vínculos conceituais do catálogo',d.vinculos_conceituais)] %}<dt>{{ titulo }}</dt><dd><ul>{% for valor in valores %}<li>{{ valor }}</li>{% endfor %}</ul></dd>{% endfor %}</dl>
+<h4>Informações candidatas dos demais módulos</h4><ul>{% for f in item.candidatas %}<li><a href="#fonte-{{ f.codigo }}">{{ f.nome }}</a>: {{ f.limite }}</li>{% else %}<li>Fonte candidata não identificada entre os componentes deste recorte. Os requisitos do catálogo continuam pendentes.</li>{% endfor %}</ul>
+</article>{% endfor %}</section>{% endif %}{% endfor %}
+{% if not indicadores %}<p role="status">Nenhum indicador corresponde aos filtros. Os filtros não habilitam fontes, cálculos ou resultados.</p>{% endif %}
+<section><h2>Disponibilidade das fontes e navegação</h2><p>As informações abaixo descrevem componentes e acessos registrados. O painel não consulta dados operacionais. Um link habilitado não comprova disponibilidade, qualidade ou integração da fonte ao MAZ.</p>
+{% for f in fontes %}<article id="fonte-{{ f.codigo }}" style="margin-bottom:16px"><h3>{{ f.nome }}</h3><p>Componente de consulta: {{ 'registrado' if f.componente_registrado else 'indisponível nesta composição' }} · Navegação: {{ 'habilitada' if f.navegacao else 'indisponível ou desabilitada' }}</p><p>Dados operacionais: {{ f.dados }}. Fonte integrada ao indicador: não.</p><p>{{ f.limite }}</p>{% if f.link %}<a href="{{ f.link }}">{{ f.acesso }}</a>{% else %}<p>Consulta indisponível nesta configuração.</p>{% endif %}</article>{% endfor %}
+<article><h3>Pesagens físicas</h3><p class="warning">Fonte operacional indisponível. Integração de pesagens reais pendente de etapa específica. Medições contratuais não substituem pesagens.</p></article>
+<article><h3>Demais fontes necessárias</h3><p>Inventário de exigíveis, prazos documentados, reconciliação física, aceite, estoques, renda/horas/SST e demais requisitos específicos do catálogo não foram integrados ou validados para o cálculo dos indicadores. Nenhuma disponibilidade é inferida pela existência de um módulo.</p></article>
+</section>
+{% endif %}
+{% endblock %}

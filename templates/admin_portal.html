@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RECIC3 — ADMIN integrado</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_integrado.css') }}">
+</head>
+<body><main>
+  {% if previa_f05|default(false) %}<p class="warning" role="status">PRÉVIA INTEGRADA F05.2 · sessão e registros sintéticos. Sem banco, rede externa ou resultados ESG oficiais.</p>{% elif previa_f04|default(false) %}<p class="warning" role="status">PRÉVIA ISOLADA F04 · sessão e dados operacionais sintéticos nos módulos de demonstração. Definições do catálogo original; nenhum resultado ESG simulado.</p>{% elif previa_f03|default(false) %}<p class="warning" role="status">PRÉVIA SINTÉTICA F03 · sessão e dados fictícios, sem banco real. Links dos demais módulos F01 são stubs.</p>{% elif previa_f02|default(false) %}<p class="warning" role="status">PRÉVIA SINTÉTICA F02 · sessão e dados fictícios, sem banco real. Links dos módulos F01 são stubs.</p>{% endif %}
+  <header><span class="badge">RECIC3 · ADMIN</span><h1>{% block titulo %}Portal integrado{% endblock %}</h1>
+    <p class="muted">{% block subtitulo %}Síntese dos registros existentes por UVR e período de referência.{% endblock %}</p>
+    <a href="{{ url_for('index') }}">Voltar aos módulos</a>
+  </header>
+  {% block conteudo %}
+  <nav class="module-links" aria-label="Módulos do RECIC3">
+    {% for endpoint, label in [('coleta_seletiva', 'Coleta Seletiva'), ('ouvidoria', 'Ouvidoria'), ('auditoria', 'Auditoria'), ('entrega_documentos', 'Entrega de documentos')] %}
+    {% if endpoint in current_app_endpoints|default([]) %}<a href="{{ url_for(endpoint) }}">{{ label }}</a>{% endif %}
+    {% endfor %}
+  </nav>
+  {% if config.get('FISCALIZACAO_CONTRATOS_ENABLED') is sameas true %}
+  <article><h2>Gestão de contratos</h2><p>Cadastros contratuais, instrumentos, fiscalização e execução vinculados por seus identificadores de origem.</p><a href="{{ url_for('fiscalizacao_contratos.painel') }}">Abrir gestão contratual</a></article>
+  {% endif %}
+  {% if painel_maz_disponivel is defined and painel_maz_disponivel() %}<article style="margin-bottom:24px"><h2>Marechal Aterro Zero — ESG</h2><p>Catálogo metodológico, disponibilidade das fontes e dupla materialidade. Sem resultados oficiais disponíveis.</p><a href="{{ url_for('admin_maz.painel') }}">Consultar painel integrado ESG-MAZ</a></article>{% endif %}
+  {% if config.get('ADMIN_CONTRATOS_ENABLED') is sameas true %}
+  <article style="margin-bottom:24px"><h2>Contratos, instrumentos e fiscalização</h2><p>Consulta dos serviços contratuais disponíveis. Contratos de outros serviços não são limitados à UVR selecionada.</p><a href="{{ url_for('admin_contratos.painel', periodo=periodo) }}">Consultar contratos e instrumentos</a></article>
+  {% if config.get('ADMIN_EXECUCAO_ENABLED') is sameas true %}<article style="margin-bottom:24px"><h2>Execução contratual</h2><p>Medições, documentos comprobatórios e atestes. Pesagens físicas: fonte operacional indisponível.</p><a href="{{ url_for('admin_contratos.execucao', periodo=periodo) }}">Consultar execução contratual</a></article>{% endif %}
+  {% endif %}
+  <form method="get">
+    <div><label for="uvr">UVR</label><select id="uvr" name="uvr"><option value="">Todas as UVRs disponíveis</option>{% for item in uvrs %}<option value="{{ item }}" {% if item == uvr %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></div>
+    <div><label for="periodo">Período de referência</label><input id="periodo" name="periodo" type="month" value="{{ periodo }}" required></div>
+    <button type="submit">Atualizar síntese</button>
+  </form>
+  <p>Recorte: <strong>{{ uvr or 'Todas as UVRs disponíveis' }}</strong> · <strong>{{ periodo }}</strong>. Associados mostram o cadastro atual.</p>
+  {% if fontes_indisponiveis %}<p class="warning" role="status">Lista de UVRs parcial: fontes indisponíveis ({{ fontes_indisponiveis|join(', ') }}). Não foram criadas unidades substitutas.</p>{% endif %}
+  {% if not uvrs %}<p role="status">Nenhuma UVR disponível nas fontes consultadas.</p>{% endif %}
+  <div class="grid">{% for card in cards %}<article>
+    <h2>{{ card.titulo }}</h2>
+    {% if card.rows is none %}<p class="warning" role="status">Integração indisponível nesta consulta.</p>
+    {% else %}<div class="total">{{ card.total }}</div><p>Registros encontrados</p>
+    <ul>{% for status, quantidade in card.rows %}<li>{{ status or 'Sem classificação' }}: {{ quantidade }}</li>{% endfor %}</ul>
+    {% if not card.rows %}<p>Nenhum registro no recorte.</p>{% endif %}{% endif %}
+    <p class="muted">{{ card.nota }}</p>
+    {% if card.link %}<a href="{{ card.link }}">{{ card.link_texto }}</a>{% else %}<p>Funcionalidade indisponível nesta instalação.</p>{% endif %}
+  </article>{% endfor %}</div>
+  {% endblock %}
+</main></body></html>

@@ -1,0 +1,69 @@
+{% extends 'admin_portal.html' %}
+{% block titulo %}Execução contratual{% endblock %}
+{% block subtitulo %}Medições, documentos e atestes dos serviços contratados, sem restrição por UVR.{% endblock %}
+
+{% macro contrato(item) %}
+  {% if item.get('contrato_id') %}<a href="{{ url_for('admin_contratos.contratos_detalhe', contrato_id=item.contrato_id, periodo=periodo) }}">Contrato {{ item.get('numero_contrato') or item.contrato_id }}</a>{% else %}Contrato indisponível{% endif %}
+{% endmacro %}
+{% macro cadastro(item) %}{{ 'Ativo' if item.get('ativo') is sameas true else ('Inativo' if item.get('ativo') is sameas false else 'Indisponível') }}{% endmacro %}
+{% macro documento(d) %}
+  {% set ident = d.get('documento_id') or d.get('id') %}
+  <li>{% if ident %}<a href="{{ url_for('admin_contratos.documentos_detalhe', documento_id=ident, periodo=periodo) }}">{{ d.get('titulo') or d.get('nome_original') or ident }}</a>{% else %}Documento sem identificador disponível{% endif %} · {{ d.get('categoria') or d.get('documento_categoria') or 'Categoria indisponível' }} · {{ cadastro(d) }}</li>
+{% endmacro %}
+{% macro medicao(m) %}
+<article>
+  <h3><a href="{{ url_for('admin_contratos.medicoes_detalhe', medicao_id=m.id, periodo=periodo) }}">Medição {{ m.get('numero_medicao') or m.id }} · versão {{ m.get('versao') or 'Indisponível' }}</a></h3>
+  <p>{{ contrato(m) }} · {{ m.get('empresa_nome') or 'Contratada indisponível' }}</p>
+  <p>Competência: {{ m.get('competencia')|fc_data_consulta }} · Período executado: {{ m.get('periodo_inicio')|fc_data_consulta }} a {{ m.get('periodo_fim')|fc_data_consulta }}</p>
+  <p>Situação: {{ m.get('status') or 'Indisponível' }} · {{ cadastro(m) }} · Versão atual: {{ 'Sim' if m.get('atual') is sameas true else ('Não' if m.get('atual') is sameas false else 'Indisponível') }}</p>
+  <p>Valor bruto: {{ m.get('valor_bruto')|fc_num_consulta }} · Valor líquido contratual: {{ m.get('valor_liquido')|fc_num_consulta }}</p>
+</article>
+{% endmacro %}
+{% macro ateste(a) %}
+<article>
+  <h3><a href="{{ url_for('admin_contratos.atestes_detalhe', ateste_id=a.id, periodo=periodo) }}">Ateste {{ a.get('numero_ateste') or a.id }}</a></h3>
+  <p>{{ contrato(a) }} · {{ a.get('empresa_nome') or 'Contratada indisponível' }}</p>
+  <p>{% if a.get('medicao_id') %}<a href="{{ url_for('admin_contratos.medicoes_detalhe', medicao_id=a.medicao_id, periodo=periodo) }}">Medição {{ a.get('numero_medicao') or a.medicao_id }} · versão {{ a.get('medicao_versao') or 'Indisponível' }}</a>{% else %}Vínculo com medição indisponível{% endif %}</p>
+  <p>Competência da medição: {{ a.get('competencia')|fc_data_consulta }} · Data do ateste: {{ a.get('data_ateste')|fc_data_consulta }}</p>
+  <p>Situação: {{ a.get('status') or 'Indisponível' }} · Valor atestado: {{ a.get('valor_atestado')|fc_num_consulta }} · {{ cadastro(a) }}</p>
+  <p>Atestador: {{ a.get('atestador_nome') or 'Indisponível' }}. O ateste e seu encaminhamento não comprovam pagamento.</p>
+</article>
+{% endmacro %}
+
+{% block conteudo %}
+<nav><a href="{{ url_for('admin_portal.inicio', periodo=periodo) }}">Portal ADMIN</a> · <a href="{{ url_for('admin_contratos.painel', periodo=periodo) }}">Contratos e fiscalizações</a> · <a href="{{ url_for('admin_contratos.execucao', periodo=periodo) }}">Toda a execução contratual</a></nav>
+<p class="muted">Medições contratuais não são pesagens físicas. Documentos comprobatórios não constituem um cadastro de obrigações. Valores não são somados entre versões nem convertidos em massa ou pagamento.</p>
+<article><h2>Pesagens físicas</h2><p class="warning">Fonte operacional indisponível. Integração de pesagens reais pendente de etapa específica.</p></article>
+{% if tipo is none %}
+<form method="get" style="margin-top:24px">
+  <div><label for="busca">Número, contrato ou contratada</label><input id="busca" name="busca" value="{{ busca }}" maxlength="200"></div>
+  <div><label for="contrato">ID do contrato (opcional)</label><input id="contrato" name="contrato_id" inputmode="numeric" value="{{ contrato_id if contrato_id is not none else '' }}"></div>
+  <div><label for="periodo">Competência das medições e atestes</label><input id="periodo" type="month" name="periodo" value="{{ periodo }}" required></div>
+  <button type="submit">Consultar</button>
+</form>
+<p>Referência: <strong>{{ periodo }}</strong>. Medições incluem todas as versões e situações. Atestes usam a competência da medição vinculada. Documentos mostram o cadastro atual, sem filtro mensal artificial.</p>
+<div class="grid indicadores">
+  {% for key, title in [('medicoes','Medições contratuais'),('atestes','Atestes'),('documentos','Documentos comprobatórios')] %}<article><h2>{{ title }}</h2>{% if fontes[key] is none %}<p class="warning">Informação indisponível nesta consulta.</p>{% else %}<div class="total">{{ fontes[key]|length }}</div><p>Registros encontrados</p>{% endif %}</article>{% endfor %}
+  <article><h2>Pesagens físicas</h2><p>Indisponíveis</p></article>
+</div>
+<section><h2>Medições contratuais · {{ periodo }}</h2>{% if fontes.medicoes is none %}<p class="warning">Medições indisponíveis nesta consulta.</p>{% else %}<div class="grid">{% for m in fontes.medicoes %}{{ medicao(m) }}{% else %}<p>Nenhuma medição encontrada.</p>{% endfor %}</div>{% endif %}</section>
+<section><h2>Atestes · competência {{ periodo }}</h2>{% if fontes.atestes is none %}<p class="warning">Atestes indisponíveis nesta consulta.</p>{% else %}<div class="grid">{% for a in fontes.atestes %}{{ ateste(a) }}{% else %}<p>Nenhum ateste encontrado.</p>{% endfor %}</div>{% endif %}</section>
+<section><h2>Documentos comprobatórios · cadastro atual</h2>{% if fontes.documentos is none %}<p class="warning">Documentos indisponíveis nesta consulta.</p>{% else %}<ul>{% for d in fontes.documentos %}{{ documento(d) }}{% else %}<li>Nenhum documento encontrado.</li>{% endfor %}</ul>{% endif %}</section>
+{% elif detalhe is none %}
+<p class="warning" role="status">Detalhe indisponível nesta consulta. Não significa ausência de registros.</p>
+{% elif tipo == 'medicoes' %}
+{{ medicao(detalhe) }}
+<section><h2>Itens medidos · unidades da fonte</h2><div class="tabela"><table><thead><tr><th scope="col">Item</th><th scope="col">Quantidade medida</th><th scope="col">Unidade declarada</th><th scope="col">Valor medido</th><th scope="col">Cadastro</th></tr></thead><tbody>{% for i in itens %}<tr><td>{{ i.get('descricao') or 'Indisponível' }}</td><td>{{ i.get('quantidade_medida')|fc_num_consulta }}</td><td>{{ i.get('unidade') or 'Indisponível' }}</td><td>{{ i.get('valor_medido')|fc_num_consulta }}</td><td>{{ cadastro(i) }}</td></tr>{% else %}<tr><td colspan="5">Nenhum item vinculado.</td></tr>{% endfor %}</tbody></table></div></section>
+<section><h2>Ajustes e vínculos com fiscalização</h2>{% for j in ajustes %}<article><p>{{ j.get('tipo_ajuste') or 'Tipo indisponível' }} · Valor: {{ j.get('valor')|fc_num_consulta }} · {{ cadastro(j) }}</p><p>{{ j.get('descricao') or 'Descrição indisponível' }}</p><p>{% if j.get('fiscalizacao_id') %}Fiscalização vinculada #{{ j.fiscalizacao_id }}{% else %}Fiscalização vinculada: indisponível{% endif %}{% if j.get('ocorrencia_id') %} · Ocorrência vinculada #{{ j.ocorrencia_id }}{% endif %}</p>{{ contrato(detalhe) }}</article>{% else %}<p>Nenhum ajuste vinculado.</p>{% endfor %}</section>
+<section><h2>Documentos vinculados à medição</h2><ul>{% for d in documentos %}{{ documento(d) }}{% else %}<li>Nenhum documento vinculado.</li>{% endfor %}</ul></section>
+<section><h2>Atestes desta medição</h2>{% if atestes is none %}<p class="warning">Atestes relacionados indisponíveis.</p>{% else %}<div class="grid">{% for a in atestes %}{{ ateste(a) }}{% else %}<p>Nenhum ateste vinculado a esta medição.</p>{% endfor %}</div>{% endif %}</section>
+<section><h2>Versões existentes</h2><ul>{% for v in versoes %}<li><a href="{{ url_for('admin_contratos.medicoes_detalhe', medicao_id=v.id, periodo=periodo) }}">Versão {{ v.get('versao') or 'Indisponível' }}</a> · {{ v.get('status') or 'Situação indisponível' }}</li>{% else %}<li>Nenhuma versão informada.</li>{% endfor %}</ul></section>
+{% elif tipo == 'atestes' %}
+{{ ateste(detalhe) }}
+<section><h2>Parecer</h2><p>{{ detalhe.get('parecer') or 'Indisponível' }}</p><p>Protocolo informado: {{ detalhe.get('protocolo_encaminhamento') or 'Indisponível' }}</p></section>
+<section><h2>Notas fiscais vinculadas</h2><p>Total das notas ativas: {{ total_notas|fc_num_consulta }} · Diferença em relação ao valor atestado: {{ diferenca_notas|fc_num_consulta }}. Esses valores não comprovam quitação.</p><ul>{% for n in notas %}<li>{{ n.get('numero_nota') or 'Número indisponível' }} · Valor: {{ n.get('valor_nota')|fc_num_consulta }} · {{ cadastro(n) }}{% if n.get('documento_id') %} · <a href="{{ url_for('admin_contratos.documentos_detalhe', documento_id=n.documento_id, periodo=periodo) }}">Documento vinculado</a>{% endif %}</li>{% else %}<li>Nenhuma nota fiscal vinculada.</li>{% endfor %}</ul></section>
+<section><h2>Documentos vinculados ao ateste</h2><ul>{% for d in documentos %}{{ documento(d) }}{% else %}<li>Nenhum documento vinculado.</li>{% endfor %}</ul></section>
+{% elif tipo == 'documentos' %}
+<article><h2>{{ detalhe.get('titulo') or 'Documento sem título disponível' }}</h2><p>{{ contrato(detalhe) }} · {{ detalhe.get('empresa_nome') or 'Contratada indisponível' }}</p><p>Categoria: {{ detalhe.get('categoria') or 'Indisponível' }} · {{ cadastro(detalhe) }}</p><p>Nome original: {{ detalhe.get('nome_original') or 'Indisponível' }} · Tipo: {{ detalhe.get('mime_type') or 'Indisponível' }} · Tamanho em bytes: {{ detalhe.get('tamanho_bytes')|fc_num_consulta }}</p><p>{{ detalhe.get('descricao') or 'Descrição indisponível' }}</p>{% if detalhe.get('aditivo_id') %}<p>Termo aditivo vinculado #{{ detalhe.aditivo_id }} · {{ detalhe.get('aditivo_numero') or 'Número indisponível' }}</p>{% endif %}<p class="warning">Consulta de metadados. Abertura e download do arquivo indisponíveis nesta etapa.</p></article>
+{% endif %}
+{% endblock %}

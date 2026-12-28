@@ -1,0 +1,39 @@
+{
+  "checkpoint_f03": "3e8986661ced0fd78758eb19366d5f114c4ae7be",
+  "referencias_locais": [
+    {
+      "arquivo": "modulos/esg/maz/catalogo.py",
+      "sha256": "bbd8acde034585e2fc570ecfcef759445abca3ee5ff91a58e716eec37f76f5f3"
+    },
+    {
+      "arquivo": "modulos/esg/maz/modelos.py",
+      "sha256": "06e635e86d596f357fde688a7d60f20131cf21f565cd3c3995d775bb7d18253f"
+    },
+    {
+      "arquivo": "modulos/esg/maz/trcs.py",
+      "sha256": "1e3d2361bd3ce1582ea625681f6af42fa8f30eccab27fbd4821b2112e47b56a5"
+    },
+    {
+      "arquivo": "modulos/esg/nativo_consultivo.py",
+      "sha256": "f1f31dffed36bc166bf18e9ac8057f2a297f3692cd9e9392fda3317be5679d35"
+    },
+    {
+      "arquivo": "modulos/esg/identidade.py",
+      "sha256": "944cbe50afa2603ff49ec24c3320d210502d3c32829af4929da52ca4657d258b"
+    },
+    {
+      "arquivo": "modulos/esg/integracao_maz.py",
+      "sha256": "8b0f2eb4dfe581f5fa2c156ed42a246f2e7d56119b4e370d1e0090ef7deb5675"
+    }
+  ],
+  "referencias_externas_estaticas": [
+    {
+      "arquivo": "C:\\Users\\marco\\recic3_esg_pitch\\modulos\\esg\\templates\\esg\\painel.html",
+      "sha256": "1fb48a51c8bf02c6c8e051fa798d4c593f52994d20b3676578c2fc4c2dc8161b"
+    },
+    {
+      "arquivo": "C:\\Users\\marco\\recic3_esg_pitch\\modulos\\esg\\routes.py",
+      "sha256": "379b6a896de00297be28819d74b00a5f2e408b94f3defe1a519fb430b7806b13"
+    }
+  ]
+}
