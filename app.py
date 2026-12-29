@@ -107,12 +107,7 @@ def _read_env(*keys):
         # Tenta pegar a variável
         value = os.getenv(key)
         
-        # LOG DE DEBUG (Vai aparecer no painel do Render)
-        if value:
-            # Mostra apenas os primeiros 3 caracteres para segurança
-            print(f"DEBUG: Variável '{key}' ENCONTRADA. Valor começa com: {value[:3]}...")
-        else:
-            print(f"DEBUG: Variável '{key}' NÃO encontrada ou vazia.")
+        # Nunca registrar valores ou prefixos de credenciais.
 
         if value is None:
             continue
@@ -161,9 +156,9 @@ def _configure_cloudinary():
             )
             cloudinary_setup_error = None
             return True
-    except Exception as e:
-        cloudinary_setup_error = str(e)
-        app.logger.error("Falha ao configurar Cloudinary: %s", e)
+    except Exception:
+        cloudinary_setup_error = "Configuração Cloudinary inválida."
+        app.logger.error("Falha ao configurar Cloudinary; confira os nomes das variáveis.")
         return False
 
     faltantes = []
@@ -1745,8 +1740,8 @@ def garantir_tipos_documentos_padrao():
         if conn:
             conn.close()
 
-@app.before_request
 def garantir_estrutura_documentos():
+    """Manutenção explícita; não executar na importação, em hooks ou por HTTP."""
     global _estrutura_db_garantida
     if _estrutura_db_garantida:
         return
@@ -1760,7 +1755,11 @@ def garantir_estrutura_documentos():
         app.logger.error(f"Erro ao garantir estrutura do banco: {e}")
 
 # CHAMADA DA MIGRAÇÃO (Cole isso logo após a definição da função acima)
-migrar_dados_antigos_produtos()
+@app.get('/health')
+def health():
+    """Liveness sem consulta de banco; não comprova compatibilidade do schema."""
+    return jsonify(status='ok', servico='recic3')
+
 
 class User(UserMixin):
     def __init__(self, id, username, role, uvr_acesso, maz_ativo=None, maz_inativado_em="__MAZ_AUSENTE__"):
@@ -2687,7 +2686,6 @@ def ouvidoria():
     """Renderiza o módulo inicial da Ouvidoria com cadastro de manifestações e gestão de tipologias."""
     conn = conectar_banco()
     cur = conn.cursor(cursor_factory=RealDictCursor)
-    garantir_tipologias_ouvidoria_iniciais()
     try:
         hierarquia = _listar_hierarquia_ouvidoria(cur)
         filtros = {
@@ -12172,66 +12170,8 @@ def api_entidades_com_saldo():
 # --- ROTA TEMPORÁRIA PARA CRIAR TABELAS ---
 @app.route('/setup_banco')
 def setup_banco():
-    try:
-        criar_tabelas_se_nao_existir()
-        # Se quiser garantir, vamos inserir os tipos padrão aqui também
-        conn = conectar_banco()
-        cursor = conn.cursor()
-        
-        # Verifica se já tem tipos, se não tiver, insere
-        cursor.execute("SELECT COUNT(*) FROM tipos_documentos")
-        count = cursor.fetchone()[0]
-        
-        if count == 0:
-            cursor.execute("""
-                INSERT INTO tipos_documentos (nome, categoria, exige_competencia, exige_validade, exige_valor, multiplos_arquivos, descricao_ajuda) VALUES
-                ('Nota Fiscal de Serviço', 'Mensal – Financeiro', TRUE, FALSE, TRUE, TRUE, 'Informe número, valor e anexe autorização se necessário'),
-                ('Notas Fiscais de Receitas', 'Mensal – Financeiro', TRUE, FALSE, TRUE, TRUE, 'Informe número, valor e anexe comprovações relacionadas à receita'),
-                ('Notas Fiscais de Despesas', 'Mensal – Financeiro', TRUE, FALSE, TRUE, TRUE, 'Informe número, valor e anexe comprovações relacionadas à despesa'),
-                ('Comprovante de Pagamento', 'Mensal – Financeiro', TRUE, FALSE, TRUE, TRUE, 'Comprovante de pagamento das transações financeiras'),
-                ('Medição Mensal', 'Mensal – Financeiro', TRUE, FALSE, FALSE, FALSE, 'Deve estar atestada pelo fiscal'),
-                ('Relatório de Associados', 'Mensal – Trabalhista', TRUE, FALSE, FALSE, FALSE, 'Lista de ativos, baixados e novos'),
-                ('Recibos de Rateio', 'Mensal – Trabalhista', TRUE, FALSE, TRUE, TRUE, 'Comprovantes de pagamento aos associados'),
-                ('GPS – INSS', 'Mensal – Trabalhista', TRUE, FALSE, TRUE, FALSE, 'Guia e comprovante de pagamento'),
-                ('Extrato Bancário – Associação', 'Mensal – Financeiro', TRUE, FALSE, FALSE, TRUE, 'Conta principal da associação'),
-                ('MTR – Manifesto de Transporte', 'Mensal – Operacional', TRUE, FALSE, FALSE, TRUE, 'Documento de transporte de resíduos'),
-                ('Relatório fotográfico da carga', 'Mensal – Operacional', TRUE, FALSE, FALSE, TRUE, 'Registro fotográfico da carga transportada'),
-                ('Declaração de Não Incidência do IRRF', 'Mensal – Fiscal', TRUE, FALSE, FALSE, FALSE, 'Declaração mensal de não incidência do IRRF'),
-                ('Certidão Regularidade Municipal', 'Geral – Fiscal', FALSE, TRUE, FALSE, FALSE, 'Verifique a data de validade na certidão'),
-                ('Certidão Regularidade Federal', 'Geral – Fiscal', FALSE, TRUE, FALSE, FALSE, 'Verifique a data de validade na certidão'),
-                ('CERTIDÃO NEGATIVA DE DÉBITOS TRABALHISTAS', 'Geral – Trabalhista', FALSE, TRUE, FALSE, FALSE, 'Verifique a data de validade na certidão trabalhista'),
-                ('Certidão Negativa de Débitos Tributários e de Dívida Ativa Estadual', 'Geral – Fiscal', FALSE, TRUE, FALSE, FALSE, 'Verifique a data de validade na certidão estadual'),
-                ('Certificado de Regularidade do FGTS - CRF', 'Geral – Trabalhista', FALSE, TRUE, FALSE, FALSE, 'Verifique a data de validade no certificado do FGTS');
-            """)
-            normalizar_tipo_documento_fgts(cursor)
-            conn.commit()
-            msg = "Tabelas criadas e Tipos inseridos com sucesso!"
-        else:
-            cursor.execute("""
-                INSERT INTO tipos_documentos (nome, categoria, exige_competencia, exige_validade, exige_valor, multiplos_arquivos, descricao_ajuda)
-                SELECT * FROM (VALUES
-                    ('Notas Fiscais de Receitas', 'Mensal – Financeiro', TRUE, FALSE, TRUE, TRUE, 'Informe número, valor e anexe comprovações relacionadas à receita'),
-                    ('Notas Fiscais de Despesas', 'Mensal – Financeiro', TRUE, FALSE, TRUE, TRUE, 'Informe número, valor e anexe comprovações relacionadas à despesa'),
-                    ('Comprovante de Pagamento', 'Mensal – Financeiro', TRUE, FALSE, TRUE, TRUE, 'Comprovante de pagamento das transações financeiras'),
-                    ('Relatório fotográfico da carga', 'Mensal – Operacional', TRUE, FALSE, FALSE, TRUE, 'Registro fotográfico da carga transportada'),
-                    ('Declaração de Não Incidência do IRRF', 'Mensal – Fiscal', TRUE, FALSE, FALSE, FALSE, 'Declaração mensal de não incidência do IRRF'),
-                    ('CERTIDÃO NEGATIVA DE DÉBITOS TRABALHISTAS', 'Geral – Trabalhista', FALSE, TRUE, FALSE, FALSE, 'Verifique a data de validade na certidão trabalhista'),
-                    ('Certidão Negativa de Débitos Tributários e de Dívida Ativa Estadual', 'Geral – Fiscal', FALSE, TRUE, FALSE, FALSE, 'Verifique a data de validade na certidão estadual'),
-                    ('Certificado de Regularidade do FGTS - CRF', 'Geral – Trabalhista', FALSE, TRUE, FALSE, FALSE, 'Verifique a data de validade no certificado do FGTS')
-                ) AS novos(nome, categoria, exige_competencia, exige_validade, exige_valor, multiplos_arquivos, descricao_ajuda)
-                WHERE NOT EXISTS (
-                    SELECT 1 FROM tipos_documentos existentes WHERE existentes.nome = novos.nome
-                )
-            """)
-            normalizar_tipo_documento_fgts(cursor)
-            conn.commit()
-            msg = "Tabelas já existiam. Tipos novos garantidos."
-            
-        conn.close()
-        return f"<h1>Tudo certo!</h1><p>{msg}</p><a href='/documentos'>Ir para Documentos</a>"
-    
-    except Exception as e:
-        return f"<h1>Erro ao criar tabelas:</h1><p>{str(e)}</p>"
+    # Estrutura e sementes exigem manutencao explicita fora do HTTP.
+    return "Inicializacao de banco por HTTP desativada.", 410
 
 
 # --- ROTA PARA VISUALIZAR ARQUIVOS DA PASTA UPLOADS ---
